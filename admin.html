@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HallBite — Mess Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 sm:p-6">
+
+  <div class="max-w-3xl mx-auto bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Mess Admin Dashboard</h1>
+        <p class="text-xs text-slate-500">SNVH Hall &bull; Shared localStorage Preview</p>
+      </div>
+      <a href="index.html" class="text-sm font-semibold text-orange-600 hover:underline">
+        &larr; Back to Student Portal
+      </a>
+    </div>
+
+    <div id="admin-stats-check" class="grid grid-cols-3 gap-3 text-center"></div>
+
+    <p class="text-sm text-slate-500">
+      Admin login gate, Menu CRUD (Add/Edit/Delete), Feedback status toggles, and Poll creation will be added here on Days 5&ndash;6.
+    </p>
+  </div>
+
+  <script src="storage.js"></script>
+  <script>
+    const data = getData();
+    document.getElementById("admin-stats-check").innerHTML = `
+      <div class="bg-orange-50 p-3 rounded-xl border border-orange-100">
+        <p class="text-2xl font-bold text-orange-700">${data.menu.length}</p>
+        <p class="text-xs text-slate-600">Seeded Dishes</p>
+      </div>
+      <div class="bg-indigo-50 p-3 rounded-xl border border-indigo-100">
+        <p class="text-2xl font-bold text-indigo-700">${data.polls.length}</p>
+        <p class="text-xs text-slate-600">Active Polls</p>
+      </div>
+      <div class="bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+        <p class="text-2xl font-bold text-emerald-700">${data.feedback.length}</p>
+        <p class="text-xs text-slate-600">Feedback Entries</p>
+      </div>
+    `;
+  </script>
+</body>
+</html>
