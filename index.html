@@ -1,123 +1,26 @@
-<!DOCTYPE html>
+<!DOCTYPE>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HallBite — IIT KGP Smart Mess</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { darkMode: "class" };
-  </script>
-</head>
-<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+    <head>
+       <meta charset="utf-8">
+       
+         <!-- 2. Mobile responsiveness & screen scaling -->
+           <meta name="viewport" content="width=device-width, initial-scale=1.0">
+           
+             <!-- 3. Page summary for search engines & link previews -->
+               <meta name="description" content="HallBite – Smart Mess Menu, Food Ratings, and Daily Nutrition Tracker for SNVH Hall.">
+               
+                 <!-- 4. Mobile browser top-bar theme color (optional polish) -->
+                   <meta name="theme-color" content="#ea580c">
+                   
+                     <title>HallBite | Smart Mess & Nutrition Portal</title>
+                     
+                       <!-- Your plain CSS file replaces Tailwind here -->
+                         <link rel="stylesheet" href="style.css">
+                   
+       
+    </head>
+    <body>
+      
 
-  <!-- Sticky Top Header + Responsive 4-Tab Navigation -->
-  <header class="bg-orange-600 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div>
-        <h1 class="text-xl font-bold tracking-tight leading-none">HallBite</h1>
-        <p class="text-xs text-orange-100 mt-0.5">SNVH Hall &bull; IIT Kharagpur</p>
-      </div>
-      <div class="flex items-center gap-2">
-        <a href="admin.html" class="bg-white/20 hover:bg-white/30 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg transition">
-          Admin Portal
-        </a>
-      </div>
-    </div>
-
-    <!-- 4 Mandatory Tabs -->
-    <nav aria-label="Primary Navigation" class="bg-white text-slate-600 border-b border-slate-200">
-      <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-4 text-center text-xs sm:text-sm font-semibold">
-        <button type="button" data-tab="home" class="tab-btn py-3 px-2 border-b-2 border-orange-600 text-orange-600 transition">
-          Home
-        </button>
-        <button type="button" data-tab="menu" class="tab-btn py-3 px-2 border-b-2 border-transparent hover:text-orange-600 transition">
-          Mess Menu
-        </button>
-        <button type="button" data-tab="ratings" class="tab-btn py-3 px-2 border-b-2 border-transparent hover:text-orange-600 transition">
-          Food-O-Meter
-        </button>
-        <button type="button" data-tab="community" class="tab-btn py-3 px-2 border-b-2 border-transparent hover:text-orange-600 transition">
-          Community &amp; Feedback
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <!-- Main Content Container -->
-  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
-
-    <!-- TAB 1: HOME DASHBOARD -->
-    <section id="tab-home" class="tab-section space-y-5">
-      <!-- Welcome Hero Card -->
-      <div class="bg-gradient-to-r from-orange-600 to-amber-500 text-white p-5 sm:p-6 rounded-2xl shadow-sm">
-        <p id="home-today-label" class="text-xs uppercase tracking-wider font-semibold text-orange-100">Today at SNVH Mess</p>
-        <h2 class="text-2xl font-bold mt-1">Your Mess, Your Voice, Your Choice.</h2>
-        <p class="text-sm text-orange-50 mt-1">Explore daily meals, search any dish across the week, rate food, and vote in mess polls.</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          <button type="button" data-jump="menu" class="jump-btn bg-white text-orange-700 font-semibold text-sm px-4 py-2 rounded-lg shadow-sm hover:bg-orange-50 transition">
-            Explore Full Menu
-          </button>
-          <button type="button" data-jump="ratings" class="jump-btn bg-orange-700/60 text-white font-semibold text-sm px-4 py-2 rounded-lg hover:bg-orange-700 transition">
-            Rate Today's Food
-          </button>
-        </div>
-      </div>
-
-      <!-- Storage Status Pill -->
-      <div id="storage-status" class="text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-lg">
-        Initializing localStorage...
-      </div>
-
-      <!-- Quick Dashboard Cards (Today's Special, Top Dish, Ongoing Poll) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <span class="text-xs font-semibold uppercase text-orange-600">Today's Special</span>
-          <div id="home-special" class="mt-2"></div>
-        </div>
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <span class="text-xs font-semibold uppercase text-amber-600">Highest Rated This Week</span>
-          <div id="home-top-dish" class="mt-2"></div>
-        </div>
-        <div class="bg-white p-4 rounded-xl shadow-sm border border-slate-200">
-          <span class="text-xs font-semibold uppercase text-indigo-600">Ongoing Mess Poll</span>
-          <div id="home-poll" class="mt-2"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: MESS MENU (Day 2 build target) -->
-    <section id="tab-menu" class="tab-section hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <h2 class="text-lg font-bold text-slate-900">Weekly Mess Menu &amp; Smart Search</h2>
-        <p class="text-sm text-slate-500 mt-1">Day 2: Day-wise navigation, Breakfast/Lunch/Snacks/Dinner cards, and Smart Menu Search will render here.</p>
-      </div>
-    </section>
-
-    <!-- TAB 3: FOOD-O-METER (Day 3 build target) -->
-    <section id="tab-ratings" class="tab-section hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <h2 class="text-lg font-bold text-slate-900">KGP Food-O-Meter</h2>
-        <p class="text-sm text-slate-500 mt-1">Day 3: 1&ndash;5 star dish ratings, average scores, and top/least-rated dish indicators will render here.</p>
-      </div>
-    </section>
-
-    <!-- TAB 4: COMMUNITY & FEEDBACK (Day 4 build target) -->
-    <section id="tab-community" class="tab-section hidden space-y-4">
-      <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200">
-        <h2 class="text-lg font-bold text-slate-900">The Great Mess Poll &amp; Anonymous Feedback</h2>
-        <p class="text-sm text-slate-500 mt-1">Day 4: Interactive poll voting bars and the anonymous feedback board will render here.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200 bg-white">
-    HallBite &bull; KodeinKGP Tech Task &bull; Built for SNVH Hall
-  </footer>
-
-  <!-- Load storage.js BEFORE app.js -->
-  <script src="storage.js"></script>
-  <script src="app.js"></script>
-</body>
+    </body>
 </html>
