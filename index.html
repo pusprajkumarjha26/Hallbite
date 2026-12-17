@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HallBite — SNVH Mess Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>
+    <h1>HallBite</h1>
+    <p class="subtitle">SNVH Hall, IIT Kharagpur &bull; Your Mess, Your Voice, Your Choice!</p>
+    <div class="header-controls">
+      <button type="button" id="theme-toggle-btn" class="btn-secondary btn-small">Switch to Light Cream Theme</button>
+      <a href="admin.html" class="btn btn-small">Mess Admin Dashboard</a>
+    </div>
+  </header>
+
+  <!-- ===== CONSISTENT NAVIGATION (5 TABS) ===== -->
+  <nav aria-label="Main Navigation">
+    <button type="button" class="nav-btn active" data-tab="home">Home</button>
+    <button type="button" class="nav-btn" data-tab="menu">Mess Menu</button>
+    <button type="button" class="nav-btn" data-tab="ratings">Food-O-Meter</button>
+    <button type="button" class="nav-btn" data-tab="nutrition">NutriTrack</button>
+    <button type="button" class="nav-btn" data-tab="community">Community &amp; Feedback</button>
+  </nav>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main>
+
+    <!-- ========== TAB 1: HOME ========== -->
+    <section id="tab-home" class="tab-section active">
+      <div class="hero-box">
+        <h2>Welcome to SNVH HallBite</h2>
+        <p id="home-welcome-text">Your Mess, Your Voice, Your Choice! Check upcoming meals, explore the weekly schedule, rate dishes, track daily nutrition, and share anonymous feedback.</p>
+        <div class="header-controls">
+          <button type="button" onclick="switchTab('menu')">Explore Mess Menu</button>
+          <button type="button" class="btn-secondary" onclick="switchTab('ratings')">Rate Dishes</button>
+          <button type="button" class="btn-outline" onclick="switchTab('nutrition')">View NutriTrack</button>
+          <button type="button" class="btn-outline" onclick="switchTab('community')">Vote &amp; Feedback</button>
+        </div>
+      </div>
+
+      <!-- NEXT MEAL & TIME BANNER (Explicit User Requirement + Bonus Meal Reminder) -->
+      <div id="next-meal-box" class="countdown-banner"></div>
+
+      <!-- LIVE DASHBOARD SUMMARY CARDS -->
+      <div class="row">
+        <div class="col card card-special" id="home-special-card"></div>
+        <div class="col card" id="home-top-rated-card"></div>
+        <div class="col card" id="home-poll-card"></div>
+      </div>
+
+      <!-- WIKIPEDIA-STYLE EXPANDABLE GUIDE -->
+      <section aria-label="About HallBite Tabs">
+        <h2>About HallBite Tabs (Tap to Expand)</h2>
+        <p class="small-note">Each section below starts with a short overview. Tap any line to read full details and jump straight to that tab.</p>
+
+        <details name="hallbite-guide" open>
+          <summary>Home: Single-glance snapshot of the next meal, meal time, today's special, top-rated dishes, and ongoing poll.</summary>
+          <ul>
+            <li>Displays a live reminder showing the upcoming meal (or currently serving meal), its exact time slot, and dishes served.</li>
+            <li>Highlights today's special dish, top-rated meals of the week, and active poll progress pulled from shared storage.</li>
+            <li>Gives one-click buttons to jump straight to any tab.</li>
+          </ul>
+          <button type="button" class="btn-small" onclick="switchTab('menu')">Open Mess Menu</button>
+        </details>
+
+        <details name="hallbite-guide">
+          <summary>Mess Menu: Browse the 7-day SNVH schedule across Breakfast, Lunch, Snacks, and Dinner, search any dish, and save favourites.</summary>
+          <ul>
+            <li>Use Monday–Sunday buttons to explore every meal slot with food images, descriptions, and nutrition info.</li>
+            <li>Search across the entire week (for example, type &ldquo;Pasta&rdquo; to find which day and meal slot serves it).</li>
+            <li>Filter by Day, Meal Category, Food Type (Vegetarian, Non-Vegetarian, Special, Dessert), or Saved Favourites.</li>
+            <li>Download or print the full weekly menu as a PDF or CSV file.</li>
+          </ul>
+          <button type="button" class="btn-small" onclick="switchTab('menu')">Open Mess Menu</button>
+        </details>
+
+        <details name="hallbite-guide">
+          <summary>Food-O-Meter: Rate dishes from 1 to 5 stars, view hall favourites and least-rated items, and check Mess Wrapped.</summary>
+          <ul>
+            <li>Select 1 to 5 stars and submit your rating to immediately update each dish's average score.</li>
+            <li>Spot the highest-rated dish of the week along with top-rated and least-rated visual progress bars.</li>
+            <li>Check the weekly Mess Wrapped summary showing total ratings, top meal slot, and most popular food category.</li>
+          </ul>
+          <button type="button" class="btn-small" onclick="switchTab('ratings')">Open Food-O-Meter</button>
+        </details>
+
+        <details name="hallbite-guide">
+          <summary>NutriTrack: See how much of your daily nutrition can be attained from every meal in a day.</summary>
+          <ul>
+            <li>Select any day from Monday to Sunday to compare Breakfast, Lunch, Snacks, and Dinner side by side.</li>
+            <li>View calories, protein, carbs, fat, and fiber per meal alongside percentage bars against your daily target.</li>
+            <li>Review the full-day total table to see combined daily nutrition if all four meals are eaten.</li>
+          </ul>
+          <button type="button" class="btn-small" onclick="switchTab('nutrition')">Open NutriTrack</button>
+        </details>
+
+        <details name="hallbite-guide">
+          <summary>Community &amp; Feedback: Vote in The Great Mess Poll and share anonymous feedback with live status tracking.</summary>
+          <ul>
+            <li>Cast your vote once per poll and watch live percentage bars highlight the most popular choice.</li>
+            <li>Submit anonymous feedback under Food Quality, Variety, Hygiene, Quantity / Service, Timing, or Other.</li>
+            <li>Track whether each feedback entry is marked Pending, Reviewed, or Resolved by the Admin Dashboard.</li>
+          </ul>
+          <button type="button" class="btn-small" onclick="switchTab('community')">Open Community &amp; Feedback</button>
+        </details>
+      </section>
+    </section>
+
+    <!-- ========== TAB 2: MESS MENU & SMART SEARCH ========== -->
+    <section id="tab-menu" class="tab-section">
+      <h2>Weekly Mess Menu &amp; Smart Search</h2>
+      <p class="small-note" style="text-align:center;">Explore SNVH meals day by day, search across the entire week, filter by food type, save favourites, or download the menu.</p>
+
+      <!-- Bonus: Menu Download Controls -->
+      <div class="header-controls" style="margin-bottom: 16px;">
+        <button type="button" class="btn-secondary btn-small" id="print-menu-btn">Print / Save Weekly Menu (PDF)</button>
+        <button type="button" class="btn-outline btn-small" id="download-csv-btn">Download Weekly Menu (CSV)</button>
+      </div>
+
+      <!-- Day-wise Navigation -->
+      <div id="menu-day-bar" class="day-bar" aria-label="Select Day of Week"></div>
+
+      <!-- Smart Menu Search & Filters -->
+      <div class="filter-box">
+        <div class="filter-row">
+          <div class="form-group">
+            <label for="search-input">Smart Menu Search (all 7 days)</label>
+            <input type="text" id="search-input" placeholder="Try: Pasta, Biryani, Dosa, Paneer...">
+          </div>
+          <div class="form-group">
+            <label for="filter-day">Day</label>
+            <select id="filter-day">
+              <option value="selected">Selected Day Button</option>
+              <option value="All">All Days</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-meal">Meal Category</label>
+            <select id="filter-meal">
+              <option value="All">All Meals</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Dinner">Dinner</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="filter-category">Food Type</label>
+            <select id="filter-category">
+              <option value="All">All Types</option>
+              <option value="Vegetarian">Vegetarian</option>
+              <option value="Non-Vegetarian">Non-Vegetarian</option>
+              <option value="Special">Special</option>
+              <option value="Dessert">Dessert</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <label class="checkbox-label">
+            <input type="checkbox" id="filter-favourites"> Show Favourite Dishes Only (<span id="fav-count">0</span>)
+          </label>
+          <button type="button" class="btn-outline btn-small" id="clear-filters-btn">Clear Search &amp; Filters</button>
+        </div>
+      </div>
+
+      <!-- Menu Results Container -->
+      <div id="menu-results-info" class="small-note" style="margin-bottom:10px;"></div>
+      <div id="menu-container"></div>
+    </section>
+
+    <!-- ========== TAB 3: FOOD-O-METER ========== -->
+    <section id="tab-ratings" class="tab-section">
+      <h2>KGP Food-O-Meter &amp; Weekly Recap</h2>
+      <p class="small-note" style="text-align:center;">Rate dishes from 1 to 5 stars to update live averages, spotlight hall favourites, and explore Mess Wrapped.</p>
+
+      <!-- Highest-Rated Dish of the Week -->
+      <div id="top-dish-banner" class="card-cream"></div>
+
+      <!-- Popular vs Least-Rated Indicators -->
+      <div class="row">
+        <div class="col card" id="popular-dishes-box"></div>
+        <div class="col card" id="least-rated-dishes-box"></div>
+      </div>
+
+      <!-- Bonus: Mess Wrapped Weekly Food Recap -->
+      <div class="card card-special">
+        <h3 style="margin-top:0; color:orange;">Mess Wrapped &mdash; Weekly Food Recap</h3>
+        <div id="mess-wrapped-box"></div>
+      </div>
+
+      <!-- Rate Individual Dishes -->
+      <h2>Rate Dishes (1&ndash;5 Stars)</h2>
+      <div class="filter-box">
+        <div class="filter-row">
+          <div class="form-group">
+            <label for="rating-filter-day">Filter by Day</label>
+            <select id="rating-filter-day">
+              <option value="All">All Days</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rating-filter-meal">Filter by Meal</label>
+            <select id="rating-filter-meal">
+              <option value="All">All Meals</option>
+              <option value="Breakfast">Breakfast</option>
+              <option value="Lunch">Lunch</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Dinner">Dinner</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="rating-message" class="msg-box msg-success"></div>
+      <div id="rating-list-container" class="card-grid"></div>
+    </section>
+
+    <!-- ========== TAB 4: NUTRITRACK ========== -->
+    <section id="tab-nutrition" class="tab-section">
+      <h2>NutriTrack &mdash; Daily Nutrition by Meal</h2>
+      <p class="small-note" style="text-align:center;">Shows how much of your daily nutrition can be attained from every meal in a day. All values are approximate estimates per standard hostel serving, not medical advice.</p>
+
+      <!-- Day Selector -->
+      <div id="nutri-day-bar" class="day-bar" aria-label="Select Day for Nutrition Breakdown"></div>
+
+      <!-- Editable Daily Target Box -->
+      <div class="filter-box">
+        <h3 style="margin-top:0;">Daily Reference Target (Adjustable)</h3>
+        <form id="nutrition-goal-form">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="goal-calories">Calories (kcal)</label>
+              <input type="number" id="goal-calories" min="1000" max="5000" step="50" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-protein">Protein (g)</label>
+              <input type="number" id="goal-protein" min="20" max="250" step="5" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-carbs">Carbs (g)</label>
+              <input type="number" id="goal-carbs" min="50" max="600" step="5" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-fat">Fat (g)</label>
+              <input type="number" id="goal-fat" min="20" max="200" step="5" required>
+            </div>
+            <div class="form-group">
+              <label for="goal-fiber">Fiber (g)</label>
+              <input type="number" id="goal-fiber" min="10" max="80" step="2" required>
+            </div>
+          </div>
+          <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="submit" class="btn-small">Update Targets</button>
+            <button type="button" id="reset-goals-btn" class="btn-outline btn-small">Reset Defaults</button>
+          </div>
+        </form>
+        <div id="nutri-goal-msg" class="msg-box msg-success"></div>
+      </div>
+
+      <!-- Meal-by-Meal Summary Cards -->
+      <h3 id="nutri-day-heading">Meal-by-Meal Daily Nutrition</h3>
+      <div id="nutri-meal-cards" class="row"></div>
+
+      <!-- Complete Dish-by-Dish Table & Full-Day Total -->
+      <h3>Detailed Nutrition Table &amp; Full-Day Total</h3>
+      <div id="nutri-table-wrap" class="table-wrap"></div>
+    </section>
+
+    <!-- ========== TAB 5: COMMUNITY & FEEDBACK ========== -->
+    <section id="tab-community" class="tab-section">
+      <h2>Community &amp; Feedback</h2>
+
+      <!-- Section A: The Great Mess Poll -->
+      <div class="card card-special">
+        <h3 style="margin-top:0; color:orange;">The Great Mess Poll</h3>
+        <div id="poll-container"></div>
+        <div id="poll-message" class="msg-box"></div>
+      </div>
+
+      <!-- Section B: Anonymous Feedback Corner -->
+      <div class="card">
+        <h3 style="margin-top:0; color:orange;">Anonymous Feedback Corner</h3>
+        <p class="small-note">No name or roll number is required. Share honest feedback about food quality, variety, hygiene, or mess service.</p>
+
+        <form id="feedback-form">
+          <div class="filter-row">
+            <div class="form-group">
+              <label for="feedback-category">Feedback Category</label>
+              <select id="feedback-category" required>
+                <option value="Food Quality">Food Quality</option>
+                <option value="Variety">Variety</option>
+                <option value="Hygiene">Hygiene</option>
+                <option value="Quantity / Service">Quantity / Service</option>
+                <option value="Timing">Timing</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="feedback-dish">Dish / Counter (Optional)</label>
+              <input type="text" id="feedback-dish" placeholder="e.g., Tuesday Snacks, Lunch Counter 2">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback-text">Your Anonymous Suggestion or Complaint</label>
+            <textarea id="feedback-text" placeholder="Write clearly so the mess committee can act on it..." required></textarea>
+          </div>
+
+          <button type="submit">Submit Anonymous Feedback</button>
+          <div id="feedback-message" class="msg-box"></div>
+        </form>
+      </div>
+
+      <!-- Structured Feedback Board -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <h3 style="margin:0; color:orange;">Submitted Feedback Board</h3>
+          <div style="min-width:180px;">
+            <label for="feedback-status-filter" style="margin-bottom:2px;">Filter by Status</label>
+            <select id="feedback-status-filter">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Reviewed">Reviewed</option>
+              <option value="Resolved">Resolved</option>
+            </select>
+          </div>
+        </div>
+        <div id="feedback-board" class="table-wrap"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== HIDDEN PRINTABLE WEEKLY MENU (FOR PDF DOWNLOAD) ===== -->
+  <section id="print-menu-section" aria-hidden="true"></section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p><strong>HallBite</strong> &mdash; SNVH Hall, IIT Kharagpur | KodeinKGP Tech Task</p>
+    <p>Mess Timings: Breakfast 7:30&ndash;9:30 AM &bull; Lunch 12:30&ndash;2:30 PM &bull; Snacks 5:00&ndash;6:00 PM &bull; Dinner 7:30&ndash;9:30 PM</p>
+    <p><a href="admin.html">Open Mess Admin Dashboard</a> &bull; <a href="#" onclick="window.scrollTo(0,0); return false;">Back to Top</a></p>
+  </footer>
+
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
