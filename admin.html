@@ -1,321 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HallBite — Mess Admin Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-  <header>
-    <h1>HallBite Admin</h1>
-    <p class="subtitle">SNVH Mess Admin Dashboard </p>
-    <div class="header-controls">
-      <button type="button" id="theme-toggle-btn" class="btn-secondary btn-small">Switch to Light Cream Theme</button>
-      <a href="index.html" class="btn btn-small">&larr; Student Portal</a>
-      <button type="button" id="admin-logout-btn" class="btn-danger btn-small" style="display:none;">Logout</button>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HallBite Admin</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div id="topBar">
+      <ul id="NavigationBar">
+        <li><a href="index.html" class="navLink">&larr; Back to Student Portal</a></li>
+        <li><button type="button" id="logoutBtn" style="display: none;" onclick="adminLogout()">Logout</button></li>
+      </ul>
     </div>
-  </header>
 
-  <main>
+    <div class="pageSelection">
+      <h1>HallBite Admin</h1>
 
-    
-    <section id="admin-login-section" class="card login-box">
-      <h2 style="margin-top:0;">Admin Login</h2>
-      <p class="small-note">Sign in to manage the SNVH mess menu, monitor student feedback, analyse ratings, and run food polls.</p>
-
-      <form id="admin-login-form">
-        <div class="form-group">
-          <label for="admin-email">Admin Email</label>
-          <input type="email" id="admin-email" placeholder="admin@snvh.kgp" required>
-        </div>
-        <div class="form-group">
-          <label for="admin-password">Password</label>
-          <input type="password" id="admin-password" placeholder="Enter password" required>
-        </div>
-        <button type="submit" style="width:100%;">Login to Admin Dashboard</button>
-      </form>
-
-      <div id="login-error-msg" class="msg-box msg-error"></div>
-
-      <div class="card-cream" style="margin-top:16px; margin-bottom:0; padding:12px;">
-        <p style="margin:0; font-size:0.9rem;">
-          <strong>Demo Credentials (frontend-only task):</strong><br>
-          Email: <code>admin@snvh.kgp</code><br>
-          Password: <code>hallbite123</code>
-        </p>
-        <p class="small-note" style="margin:6px 0 0 0;">Note: Client-side login is for demonstration only because no backend server is connected yet.</p>
-      </div>
-    </section>
-
-    <!-- ===== ADMIN DASHBOARD PANEL (Hidden until logged in) ===== -->
-    <div id="admin-app-section" style="display:none;">
-
-      <!-- Admin Section Navigation -->
-      <nav aria-label="Admin Navigation">
-        <button type="button" class="nav-btn active" data-admin-tab="stats">Dashboard Statistics</button>
-        <button type="button" class="nav-btn" data-admin-tab="menu">Menu Management</button>
-        <button type="button" class="nav-btn" data-admin-tab="feedback">Feedback Management</button>
-        <button type="button" class="nav-btn" data-admin-tab="polls">Poll Management</button>
-      </nav>
-
-      <!-- ========== 1. DASHBOARD STATISTICS ========== -->
-      <section id="admin-tab-stats" class="tab-section active">
-        <h2>Dashboard Statistics</h2>
-        <div id="admin-stat-tiles" class="stat-grid"></div>
-
-        <div class="row">
-          <div class="col card card-special" id="admin-popular-dish-card"></div>
-          <div class="col card" id="admin-poll-summary-card"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-top:0; color:orange;">Quick Actions</h3>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button type="button" onclick="switchAdminTab('menu')">Add or Edit Dishes</button>
-            <button type="button" class="btn-secondary" onclick="switchAdminTab('feedback')">Review Student Feedback</button>
-            <button type="button" class="btn-outline" onclick="switchAdminTab('polls')">Manage Mess Poll</button>
-            <button type="button" class="btn-danger" id="reset-sample-btn">Reset All Sample Data</button>
+      
+      <div id="loginSection" class="card">
+        <h2>Admin Login</h2>
+        <p>Demo credentials: <strong>admin@snvh.kgp</strong> / <strong>hallbite123</strong></p>
+        <p>Note: Matching credentials in storage.js is for learning/demo only, not real security.</p>
+        <form onsubmit="adminLogin(event)">
+          <div>
+            <label for="adminEmail">Email</label>
+            <input type="email" id="adminEmail" required>
           </div>
-        </div>
-      </section>
+          <div>
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" required>
+          </div>
+          <button type="submit">Login</button>
+        </form>
+        <p id="loginMsg"></p>
+      </div>
 
-      <!-- ========== 2. MENU MANAGEMENT (CRUD) ========== -->
-      <section id="admin-tab-menu" class="tab-section">
-        <h2>Menu Management</h2>
-        <p class="small-note" style="text-align:center;">Add, edit, delete, or highlight SNVH dishes. Changes save to localStorage and show immediately on the Student Portal.</p>
-
+     
+      <div id="adminPanel" style="display: none;">
         <div class="card">
-          <h3 id="dish-form-heading" style="margin-top:0; color:orange;">Add New Food Item</h3>
-          <form id="dish-form">
-            <input type="hidden" id="edit-dish-id">
-
-            <div class="filter-row">
-              <div class="form-group">
-                <label for="dish-name">Dish Name</label>
-                <input type="text" id="dish-name" placeholder="e.g., Masala Pasta &amp; Corn" required>
-              </div>
-              <div class="form-group">
-                <label for="dish-day">Day</label>
-                <select id="dish-day" required>
-                  <option value="Monday">Monday</option>
-                  <option value="Tuesday">Tuesday</option>
-                  <option value="Wednesday">Wednesday</option>
-                  <option value="Thursday">Thursday</option>
-                  <option value="Friday">Friday</option>
-                  <option value="Saturday">Saturday</option>
-                  <option value="Sunday">Sunday</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="dish-meal">Meal Slot</label>
-                <select id="dish-meal" required>
-                  <option value="Breakfast">Breakfast</option>
-                  <option value="Lunch">Lunch</option>
-                  <option value="Snacks">Snacks</option>
-                  <option value="Dinner">Dinner</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="dish-category">Food Category</label>
-                <select id="dish-category" required>
-                  <option value="Vegetarian">Vegetarian</option>
-                  <option value="Non-Vegetarian">Non-Vegetarian</option>
-                  <option value="Special">Special</option>
-                  <option value="Dessert">Dessert</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="filter-row">
-              <div class="form-group">
-                <label for="dish-serving">Serving Note</label>
-                <input type="text" id="dish-serving" placeholder="e.g., 1 full plate + chutney">
-              </div>
-              <div class="form-group">
-                <label for="dish-preset-img">Preset Food Illustration</label>
-                <select id="dish-preset-img">
-                  <option value="plate">Indian Thali / Plate</option>
-                  <option value="bowl">Curry / Biryani Bowl</option>
-                  <option value="pasta">Pasta / Noodles</option>
-                  <option value="cup">Snacks &amp; Chai</option>
-                  <option value="dessert">Dessert / Sweet</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="dish-image-url">Or Custom Image URL (Optional)</label>
-                <input type="url" id="dish-image-url" placeholder="https://example.com/dish.jpg">
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="dish-desc">Description</label>
-              <textarea id="dish-desc" placeholder="Short description of ingredients or preparation..." required></textarea>
-            </div>
-
-            <div class="filter-row">
-              <div class="form-group">
-                <label for="dish-calories">Calories (kcal)</label>
-                <input type="number" id="dish-calories" min="0" max="2500" value="400" required>
-              </div>
-              <div class="form-group">
-                <label for="dish-protein">Protein (g)</label>
-                <input type="number" id="dish-protein" min="0" max="150" value="15" required>
-              </div>
-              <div class="form-group">
-                <label for="dish-carbs">Carbs (g)</label>
-                <input type="number" id="dish-carbs" min="0" max="300" value="55" required>
-              </div>
-              <div class="form-group">
-                <label for="dish-fat">Fat (g)</label>
-                <input type="number" id="dish-fat" min="0" max="150" value="12" required>
-              </div>
-              <div class="form-group">
-                <label for="dish-fiber">Fiber (g)</label>
-                <input type="number" id="dish-fiber" min="0" max="60" value="5" required>
-              </div>
-            </div>
-
-            <div style="margin:10px 0;">
-              <label class="checkbox-label">
-                <input type="checkbox" id="dish-special"> Mark as Special Dish
-              </label>
-              <label class="checkbox-label">
-                <input type="checkbox" id="dish-highlight"> Mark as Today's Highlight
-              </label>
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <button type="submit" id="dish-submit-btn">Add Food Item</button>
-              <button type="button" id="dish-cancel-btn" class="btn-outline" style="display:none;">Cancel Edit</button>
-            </div>
-          </form>
-          <div id="admin-menu-msg" class="msg-box msg-success"></div>
+          <h2>Basic Stats</h2>
+          <p>Total Dishes: <strong id="statDishes">0</strong></p>
+          <p>Total Feedback Entries: <strong id="statFeedback">0</strong></p>
+          <p>Total Poll Votes: <strong id="statVotes">0</strong></p>
         </div>
 
-        <!-- Weekly Menu Table -->
         <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <h3 style="margin:0; color:orange;">Weekly Menu Items</h3>
-            <div style="min-width:180px;">
-              <label for="admin-menu-day-filter" style="margin-bottom:2px;">Filter by Day</label>
-              <select id="admin-menu-day-filter">
-                <option value="All">All Days</option>
+          <h2>Add Dish (In-Memory Only)</h2>
+          <p>Not synced to index.html yet — localStorage will be added next.</p>
+          <form onsubmit="addDish(event)">
+            <div>
+              <label for="newDay">Day</label>
+              <select id="newDay" required>
+                <option value="Sunday">Sunday</option>
                 <option value="Monday">Monday</option>
                 <option value="Tuesday">Tuesday</option>
                 <option value="Wednesday">Wednesday</option>
                 <option value="Thursday">Thursday</option>
                 <option value="Friday">Friday</option>
                 <option value="Saturday">Saturday</option>
-                <option value="Sunday">Sunday</option>
               </select>
-            </div>
-          </div>
-          <div id="admin-menu-table-wrap" class="table-wrap"></div>
-        </div>
-      </section>
-
-      <!-- ========== 3. FEEDBACK MANAGEMENT ========== -->
-      <section id="admin-tab-feedback" class="tab-section">
-        <h2>Feedback Management &amp; Trends</h2>
-
-        <div class="row">
-          <div class="col card" id="admin-fb-category-trends"></div>
-          <div class="col card" id="admin-fb-status-trends"></div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
-            <h3 style="margin:0; color:orange;">Student Feedback Submissions</h3>
-            <div style="min-width:180px;">
-              <label for="admin-fb-filter" style="margin-bottom:2px;">Filter Status</label>
-              <select id="admin-fb-filter">
-                <option value="All">All Statuses</option>
-                <option value="Pending">Pending</option>
-                <option value="Reviewed">Reviewed</option>
-                <option value="Resolved">Resolved</option>
-              </select>
-            </div>
-          </div>
-          <div id="admin-fb-msg" class="msg-box msg-success"></div>
-          <div id="admin-fb-table-wrap" class="table-wrap"></div>
-        </div>
-      </section>
-
-      <!-- ========== 4. POLL MANAGEMENT ========== -->
-      <section id="admin-tab-polls" class="tab-section">
-        <h2>Poll Management</h2>
-
-        <!-- Active Poll Live Voting Statistics -->
-        <div class="card card-special">
-          <h3 style="margin-top:0; color:orange;">Active Poll Results</h3>
-          <div id="admin-active-poll-stats"></div>
-          <div style="margin-top:12px;">
-            <button type="button" id="reset-poll-votes-btn" class="btn-outline btn-small">Reset Votes on Active Poll</button>
-          </div>
-        </div>
-
-        <!-- Edit Active Poll Question & Options -->
-        <div class="card">
-          <h3 style="margin-top:0; color:orange;">Edit Active Poll &amp; Options</h3>
-          <div class="form-group">
-            <label for="edit-poll-question">Poll Question</label>
-            <input type="text" id="edit-poll-question">
-          </div>
-          <div id="edit-poll-options-container"></div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:10px;">
-            <button type="button" id="save-poll-edits-btn">Save Poll Changes</button>
-          </div>
-
-          <hr style="border:0; border-top:1px solid #5c8080; margin:18px 0;">
-
-          <h4>Add New Option to Active Poll</h4>
-          <div class="filter-row">
-            <div class="form-group" style="margin-bottom:0;">
-              <input type="text" id="add-poll-option-input" placeholder="e.g., Pav Bhaji &amp; Gulab Jamun">
             </div>
             <div>
-              <button type="button" id="add-poll-option-btn" class="btn-secondary">+ Add Option</button>
+              <label for="newMeal">Meal</label>
+              <select id="newMeal" required>
+                <option value="Breakfast">Breakfast</option>
+                <option value="Lunch">Lunch</option>
+                <option value="Snacks">Snacks</option>
+                <option value="Dinner">Dinner</option>
+              </select>
             </div>
-          </div>
-          <div id="admin-poll-msg" class="msg-box"></div>
-        </div>
-
-        <!-- Create Brand New Poll -->
-        <div class="card">
-          <h3 style="margin-top:0; color:orange;">Create a New Food Poll</h3>
-          <p class="small-note">Launching a new poll saves the previous poll to history and lets students vote fresh on the new poll.</p>
-          <form id="new-poll-form">
-            <div class="form-group">
-              <label for="new-poll-question">New Poll Question</label>
-              <input type="text" id="new-poll-question" placeholder="e.g., Which evening snack should replace Friday Maggi?" required>
+            <div>
+              <label for="newCategory">Category</label>
+              <select id="newCategory" required>
+                <option value="Veg">Veg</option>
+                <option value="Non-Veg">Non-Veg</option>
+              </select>
             </div>
-            <div class="form-group">
-              <label for="new-poll-options">Options (one option per line)</label>
-              <textarea id="new-poll-options" placeholder="Samosa Chaat&#10;Veg Momos&#10;Pani Puri&#10;Sandwich &amp; Cold Coffee" required></textarea>
+            <div>
+              <label for="newDish">Dish Name</label>
+              <input type="text" id="newDish" required>
             </div>
-            <button type="submit">Launch New Poll</button>
+            <div>
+              <label for="newCal">Calories</label>
+              <input type="number" id="newCal" required>
+            </div>
+            <div>
+              <label for="newProtein">Protein (g)</label>
+              <input type="number" id="newProtein" required>
+            </div>
+            <div>
+              <label for="newCarbs">Carbs (g)</label>
+              <input type="number" id="newCarbs" required>
+            </div>
+            <div>
+              <label for="newFat">Fat (g)</label>
+              <input type="number" id="newFat" required>
+            </div>
+            <button type="submit">Add Dish</button>
           </form>
-          <div id="new-poll-msg" class="msg-box"></div>
+          <p id="addDishMsg"></p>
         </div>
 
-        <!-- Past Polls History -->
+        <h2>Current Menu List</h2>
+        <div class="tableWrap">
+          <table id="adminMenuTable" class="dataTable"></table>
+        </div>
+
+        <h2>Feedback List</h2>
+        <div class="tableWrap">
+          <table id="adminFeedbackTable" class="dataTable"></table>
+        </div>
+
         <div class="card">
-          <h3 style="margin-top:0; color:orange;">Previous Poll History</h3>
-          <div id="poll-history-box"></div>
+          <h3>TODO (Not Built Yet)</h3>
+          <ul>
+            <li>Edit / Delete dishes</li>
+            <li>Change feedback status (Pending / Reviewed / Resolved)</li>
+            <li>Create or edit polls</li>
+            <li>Connect admin.html and index.html using localStorage</li>
+          </ul>
         </div>
-      </section>
-
+      </div>
     </div>
-  </main>
 
-  <footer>
-    <p><strong>HallBite Admin</strong> &mdash; SNVH Hall, IIT Kharagpur</p>
-    <p><a href="index.html">&larr; Back to Student Portal</a></p>
-  </footer>
-
-  <script src="storage.js"></script>
-  <script src="admin.js"></script>
-</body>
+    <script src="storage.js"></script>
+    <script src="admin.js"></script>
+  </body>
 </html>
