@@ -29,5 +29,15 @@ A simple HTML, CSS, and JavaScript web app for SNVH Mess (IIT Kharagpur), built 
 ## How to Run Locally
 Download the folder (keeping all filenames lowercase) and open `index.html` in a browser. No build step or backend server is required.
 
+## Time Spent & Experience
+- **Timeline:** Worked on this over the task week (December 16–20, 2026), starting with no prior web development experience.
+- **How I Approached It:** I felt very intimidated by the task at first, and *Learning Web Design* by Jennifer Niederst Robbins was the one thing that initially put me at ease. Partway through, I realized that reading the book sequentially wouldn't leave enough time to finish, so I changed approach: I used AI to generate a working site as a reference, studied it to learn and build a simpler version around fundamentals I could follow, and kept returning to the book as a fallback whenever I needed clarity or reassurance.
+- **Biggest Takeaway:** My biggest epiphany was realizing that so much of the web's frontend comes down to just three languages—HTML, CSS, and JavaScript. Seeing that in practice makes it feel like I can now look past the surface of everyday interfaces and understand how they are actually put together.
+- - **Looking Back:** Even though I don't plan to specialize in or pursue frontend development, this short exposure was genuinely liberating and gave me a real feel for how the web works. There is still a lot more interesting ground to explore in it, but I'm glad for what I picked up and happy to move on now.
+ 
+
+
 ## Note on AI Use
-AI assistance was used to draft the 34-item sample nutrition dataset, clean up the CSS, help structure parts of the HTML/JavaScript modules around basic loops, objects, forms, and DOM manipulation, and prepare this README.
+AI was used to generate an initial working reference version of the site to learn from, draft the 34-item sample nutrition dataset, clean up the CSS, help structure parts of the HTML/JavaScript modules around basic loops, objects, forms, and DOM manipulation, and prepare this README.
+
+
