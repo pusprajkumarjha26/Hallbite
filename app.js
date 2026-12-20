@@ -258,7 +258,7 @@ function submitFeedback(event) {
 
   feedbackData.push({ category: cat, dish: dish, message: text, status: 'Pending' });
 
-  // Note: for real users in production, render user text with textContent instead of innerHTML
+  
   document.getElementById('feedbackTable').innerHTML = makeTable(feedbackData);
   document.getElementById('fbDish').value = '';
   document.getElementById('fbText').value = '';
