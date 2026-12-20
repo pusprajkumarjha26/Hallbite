@@ -1,932 +1,277 @@
-/* =========================================================
-   HallBite - SNVH Hall, IIT Kharagpur
-   Plain CSS Theme (inspired by Learning Web Design examples)
-   No Tailwind or external frameworks used.
-   ========================================================= */
-
-/* ----- Core Theme Styles (Default: Dark Slate + Cream + Orange) ----- */
 * {
   box-sizing: border-box;
 }
 
+html,
 body {
-  margin: 0 10%;
-  font: 1.25rem/1.75rem sans-serif;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 1rem/1.5 sans-serif;
   color: floralwhite;
   background-color: darkslategray;
 }
 
-header {
-  background-color: #faf2e4;
-  text-align: center;
-  padding: 12px;
-  margin-bottom: 36px;
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
 }
 
 h1 {
-  color: darkslategray;
-  font: bold 1.75rem sans-serif;
+  color: orange;
+  font: bold 1.6rem sans-serif;
   text-transform: uppercase;
-  letter-spacing: 5px;
-  margin: 0;
+  letter-spacing: 3px;
+  margin: 16px 0 8px;
+  text-align: center;
 }
 
 h2 {
   color: orange;
   font: bold 1.25rem sans-serif;
   text-align: center;
-  margin-top: 24px;
-  margin-bottom: 12px;
+  margin: 16px 0 10px;
 }
 
 h3 {
-  color: #ffe2b3;
-  font-size: 1.15rem;
-  margin-top: 16px;
-  margin-bottom: 8px;
-}
-
-h4 {
-  color: floralwhite;
-  font-size: 1.05rem;
-  margin: 8px 0;
-}
-
-p {
-  margin: 8px 0 14px 0;
-}
-
-a {
   color: orange;
+  margin: 12px 0 8px;
 }
 
-a:hover {
-  color: #ffd27d;
-}
-
-/* Header subtitle and utility bar */
-.subtitle {
-  color: #3d5e5e;
-  font-size: 0.95rem;
-  letter-spacing: 1px;
-  margin: 4px 0 10px 0;
-}
-
-.header-controls {
-  margin-top: 8px;
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-/* ----- Navigation Bar ----- */
-nav {
-  background-color: #243e3e;
-  border: 1px solid #5c8080;
-  padding: 10px;
-  margin-bottom: 24px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.nav-btn {
-  background-color: transparent;
-  color: floralwhite;
-  border: 1px solid #759999;
-  padding: 8px 14px;
-  font: bold 0.95rem sans-serif;
-  cursor: pointer;
-}
-
-.nav-btn:hover {
-  background-color: #3a6161;
-  border-color: orange;
-}
-
-.nav-btn.active {
-  background-color: orange;
-  color: #1c2f2f;
-  border-color: orange;
-}
-
-/* ----- Tab Sections & Smooth Transition ----- */
-.tab-section {
-  display: none;
-  padding-bottom: 24px;
-}
-
-.tab-section.active {
-  display: block;
-  animation: fadeIn 0.25s ease;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-/* ----- Buttons ----- */
-button, .btn {
-  background-color: orange;
-  color: #1c2f2f;
-  border: none;
-  padding: 8px 14px;
-  font: bold 0.92rem sans-serif;
-  cursor: pointer;
-  border-radius: 4px;
-  text-decoration: none;
-  display: inline-block;
-}
-
-button:hover, .btn:hover {
-  background-color: #ffbe4d;
-}
-
-.btn-secondary {
-  background-color: #faf2e4;
-  color: darkslategray;
-  border: 1px solid darkslategray;
-}
-
-.btn-secondary:hover {
-  background-color: #efe2ca;
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: floralwhite;
-  border: 1px solid #8eb0b0;
-}
-
-.btn-outline:hover {
-  border-color: orange;
-  color: orange;
-  background-color: #243e3e;
-}
-
-.btn-danger {
-  background-color: #c0392b;
-  color: floralwhite;
-}
-
-.btn-danger:hover {
-  background-color: #e04f3f;
-}
-
-.btn-small {
-  padding: 5px 10px;
-  font-size: 0.85rem;
-}
-
-/* ----- Cards & Boxes ----- */
-.card {
-  background-color: #243e3e;
-  border: 1px solid #5c8080;
-  padding: 16px;
-  margin-bottom: 18px;
-  border-radius: 4px;
-}
-
-.card-cream {
-  background-color: #faf2e4;
-  color: darkslategray;
-  border: 2px solid orange;
-  padding: 16px;
-  margin-bottom: 20px;
-  border-radius: 4px;
-}
-
-.card-cream h2,
-.card-cream h3,
-.card-cream h4 {
-  color: darkslategray;
-  text-align: left;
-  margin-top: 0;
-}
-
-.card-cream .accent-text {
-  color: #b85d00;
-  font-weight: bold;
-}
-
-.card-special {
-  border: 2px solid orange;
-}
-
-.hero-box {
-  background-color: #243e3e;
-  border: 2px solid orange;
-  padding: 20px;
-  text-align: center;
-  margin-bottom: 22px;
-  border-radius: 4px;
-}
-
-.hero-box h2 {
-  margin-top: 0;
-}
-
-.small-note {
-  font-size: 0.9rem;
-  color: #d6e4e4;
-  line-height: 1.4;
-}
-
-.card-cream .small-note {
-  color: #415c5c;
-}
-
-/* Simple Flexbox Layouts (covered in Learning Web Design) */
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: 18px;
-}
-
-.col {
-  flex: 1 1 260px;
-  min-width: 240px;
-}
-
-.card-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-
-.dish-card {
-  flex: 1 1 270px;
-  max-width: 100%;
-  background-color: #243e3e;
-  border: 1px solid #5c8080;
-  border-radius: 4px;
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.dish-card.special-border {
-  border: 2px solid orange;
-}
-
-.dish-card img {
+#topBar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
   width: 100%;
-  height: 150px;
-  object-fit: cover;
-  border: 1px solid #5c8080;
-  border-radius: 3px;
-  margin-bottom: 10px;
-  background-color: #1c3131;
+  background-color: #faf2e4;
+  padding: 8px;
+  border-bottom: 2px solid orange;
 }
 
-.dish-meta {
-  font-size: 0.9rem;
-  line-height: 1.4;
-  color: #dce8e8;
-  margin: 4px 0;
-}
-
-.dish-actions {
-  margin-top: 10px;
+#NavigationBar {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   gap: 8px;
-  flex-wrap: wrap;
-}
-
-/* ----- Badges & Tags ----- */
-.badge {
-  display: inline-block;
-  padding: 2px 8px;
-  font-size: 0.78rem;
-  font-weight: bold;
-  border-radius: 3px;
-  margin-right: 4px;
-  margin-bottom: 4px;
-}
-
-.badge-veg {
-  background-color: #2e7d32;
-  color: floralwhite;
-}
-
-.badge-nonveg {
-  background-color: #b71c1c;
-  color: floralwhite;
-}
-
-.badge-special {
-  background-color: orange;
-  color: #1c2f2f;
-}
-
-.badge-dessert {
-  background-color: #8e44ad;
-  color: floralwhite;
-}
-
-.badge-highlight {
-  background-color: #faf2e4;
-  color: #b85d00;
-  border: 1px solid #b85d00;
-}
-
-.badge-pending {
-  background-color: #d97706;
-  color: floralwhite;
-}
-
-.badge-reviewed {
-  background-color: #2563eb;
-  color: floralwhite;
-}
-
-.badge-resolved {
-  background-color: #2e7d32;
-  color: floralwhite;
-}
-
-/* ----- Next Meal Countdown Box ----- */
-.countdown-banner {
-  background-color: #faf2e4;
-  color: darkslategray;
-  border: 3px solid orange;
-  padding: 18px;
-  margin-bottom: 22px;
-  border-radius: 4px;
-  text-align: center;
-}
-
-.countdown-banner h2 {
-  color: darkslategray;
-  margin: 0 0 6px 0;
-}
-
-.countdown-time {
-  font-size: 1.4rem;
-  font-weight: bold;
-  color: #b85d00;
-  margin: 4px 0 10px 0;
-}
-
-.countdown-dishes {
-  margin-top: 10px;
-  font-size: 0.98rem;
-}
-
-/* ----- Wikipedia-Style Expandable Details ----- */
-details {
-  background-color: #243e3e;
-  border: 1px solid #5c8080;
-  border-radius: 4px;
-  padding: 10px 14px;
-  margin-bottom: 10px;
-}
-
-details[open] {
-  border-color: orange;
-}
-
-summary {
-  cursor: pointer;
-  font-weight: bold;
-  color: #ffe2b3;
-  font-size: 1rem;
-  list-style: disclosure-closed;
-}
-
-details[open] summary {
-  list-style: disclosure-open;
-  margin-bottom: 8px;
-  color: orange;
-}
-
-details ul {
-  margin: 6px 0 10px 20px;
+  list-style: none;
+  margin: 0;
   padding: 0;
-  font-size: 0.95rem;
-  line-height: 1.5;
 }
 
-/* ----- Day Selector Pills & Filters ----- */
-.day-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-.day-btn {
-  background-color: #243e3e;
+#NavigationBar button,
+.navLink {
+  background-color: darkslategray;
   color: floralwhite;
-  border: 1px solid #759999;
-  padding: 6px 12px;
-  font-size: 0.9rem;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font: bold 0.85rem sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
 }
 
-.day-btn.active {
+#NavigationBar button:hover,
+.navLink:hover {
   background-color: orange;
-  color: #1c2f2f;
-  border-color: orange;
+  color: #1f2e2e;
 }
 
-.filter-box {
-  background-color: #243e3e;
-  border: 1px solid #5c8080;
-  padding: 14px;
-  margin-bottom: 18px;
-  border-radius: 4px;
+#NavigationBar #vegToggle {
+  border: 2px solid green;
 }
 
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  align-items: flex-end;
+#NavigationBar #vegToggle.vegOn {
+  background-color: green;
+  color: white;
 }
 
-.form-group {
-  flex: 1 1 170px;
+.pageSelection {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.card {
+  background-color: #243636;
+  border: 1px solid rgba(250, 242, 228, 0.25);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+button {
+  background-color: orange;
+  color: #1f2e2e;
+  border: none;
+  border-radius: 5px;
+  padding: 7px 12px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 4px 4px 4px 0;
+}
+
+.rateBtn {
+  padding: 4px 8px;
+  margin: 2px 0;
+}
+
+#searchBar {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 12px;
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: #faf2e4;
+  background-color: #243636;
+  border: 1px solid rgba(250, 242, 228, 0.35);
+  border-radius: 8px;
+}
+
+form div {
   margin-bottom: 10px;
 }
 
 label {
   display: block;
-  font-size: 0.9rem;
-  font-weight: bold;
-  color: #ffe2b3;
   margin-bottom: 4px;
+  font-weight: bold;
 }
 
-.card-cream label {
-  color: darkslategray;
-}
-
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="url"],
-input[type="number"],
-select,
-textarea {
+form input,
+form select,
+form textarea {
   width: 100%;
   padding: 8px 10px;
-  font: 0.95rem sans-serif;
-  background-color: #faf2e4;
-  color: darkslategray;
-  border: 1px solid #759999;
-  border-radius: 3px;
+  font-size: 1rem;
+  border: 1px solid rgba(250, 242, 228, 0.35);
+  border-radius: 6px;
 }
 
-textarea {
-  min-height: 90px;
-  resize: vertical;
+form textarea {
+  min-height: 80px;
 }
 
-.checkbox-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: normal;
-  color: floralwhite;
-  margin-right: 14px;
+details {
+  background-color: #243636;
+  border: 1px solid orange;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+
+summary {
   cursor: pointer;
+  font-weight: bold;
+  color: orange;
 }
 
-/* ----- Progress Bars (Polls, Ratings, NutriTrack, Trends) ----- */
-.bar-row {
-  margin-bottom: 10px;
-}
-
-.bar-label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.92rem;
-  margin-bottom: 3px;
-  gap: 8px;
-}
-
-.bar-track {
+.tableWrap {
   width: 100%;
-  height: 16px;
-  background-color: #162828;
-  border: 1px solid #5c8080;
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.bar-fill {
-  height: 100%;
-  background-color: orange;
-  transition: width 0.3s ease;
-}
-
-.bar-fill-green {
-  background-color: #4caf50;
-}
-
-.bar-fill-blue {
-  background-color: #5dade2;
-}
-
-.bar-fill-purple {
-  background-color: #bb8fce;
-}
-
-.bar-fill-red {
-  background-color: #e74c3c;
-}
-
-/* ----- Star Rating Buttons ----- */
-.star-group {
-  display: inline-flex;
-  gap: 4px;
-  margin: 6px 0;
-}
-
-.star-btn {
-  background-color: #1a2f2f;
-  color: #a9bdbd;
-  border: 1px solid #5c8080;
-  padding: 4px 8px;
-  font-size: 1.1rem;
-  line-height: 1;
-}
-
-.star-btn.selected,
-.star-btn:hover {
-  background-color: orange;
-  color: #1c2f2f;
-  border-color: orange;
-}
-
-/* ----- Tables (NutriTrack & Admin) ----- */
-.table-wrap {
+  max-width: 100%;
   overflow-x: auto;
-  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(250, 242, 228, 0.25);
+  background-color: #243636;
+  margin-bottom: 12px;
 }
 
-table {
+.dataTable {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   font-size: 0.92rem;
-  line-height: 1.4;
+  color: #faf2e4;
 }
 
-th, td {
-  border: 1px solid #5c8080;
-  padding: 8px 10px;
+.dataTable th,
+.dataTable td {
+  padding: 10px 12px;
   text-align: left;
-  vertical-align: top;
+  border-bottom: 1px solid rgba(250, 242, 228, 0.14);
 }
 
-th {
-  background-color: #faf2e4;
-  color: darkslategray;
-  font-weight: bold;
-}
-
-tr:nth-child(even) td {
-  background-color: #294646;
-}
-
-tr.total-row td {
-  background-color: #192d2d;
-  color: orange;
-  font-weight: bold;
-  border-top: 2px solid orange;
-}
-
-/* ----- Stat Tiles ----- */
-.stat-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.stat-tile {
-  flex: 1 1 150px;
-  background-color: #faf2e4;
-  color: darkslategray;
-  border-left: 5px solid orange;
-  padding: 12px;
-  border-radius: 3px;
-  text-align: center;
-}
-
-.stat-number {
-  font-size: 1.6rem;
-  font-weight: bold;
-  color: darkslategray;
-  line-height: 1.2;
-}
-
-.stat-label {
-  font-size: 0.85rem;
-  color: #415c5c;
-}
-
-/* ----- Messages / Alerts ----- */
-.msg-box {
-  padding: 10px 14px;
-  border-radius: 3px;
-  font-size: 0.95rem;
-  margin: 10px 0;
-  display: none;
-}
-
-.msg-box.show {
-  display: block;
-}
-
-.msg-success {
-  background-color: #1e4d2b;
-  border: 1px solid #4caf50;
-  color: floralwhite;
-}
-
-.msg-error {
-  background-color: #5c1f1f;
-  border: 1px solid #e74c3c;
-  color: floralwhite;
-}
-
-/* ----- Favourite Heart Button ----- */
-.fav-btn {
-  background-color: transparent;
-  color: floralwhite;
-  border: 1px solid #759999;
-  padding: 4px 10px;
-  font-size: 0.88rem;
-}
-
-.fav-btn.faved {
-  background-color: #b71c1c;
-  border-color: #e74c3c;
-  color: floralwhite;
-}
-
-/* ----- Meal Slot Section Heading ----- */
-.meal-heading {
-  background-color: #192d2d;
-  border-left: 5px solid orange;
-  padding: 8px 12px;
-  margin: 18px 0 12px 0;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.meal-heading strong {
-  color: orange;
-}
-
-.meal-heading span {
-  font-size: 0.9rem;
-  color: #dce8e8;
-}
-
-/* ----- Admin Poll Option Inputs ----- */
-.poll-option-item {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.poll-option-item input {
-  flex: 1;
-}
-
-/* ----- Login Gate ----- */
-.login-box {
-  max-width: 460px;
-  margin: 30px auto;
-}
-
-/* ----- Footer ----- */
-footer {
-  border-top: 1px solid #5c8080;
-  margin-top: 32px;
-  padding: 16px 0 28px 0;
-  text-align: center;
-  font-size: 0.9rem;
-  color: #dce8e8;
-}
-
-/* ----- Hidden Printable Weekly Menu ----- */
-#print-menu-section {
-  display: none;
-}
-
-/* =========================================================
-   LIGHT CREAM MODE (Bonus Theme Toggle)
-   ========================================================= */
-body.light-mode {
-  background-color: #faf2e4;
-  color: darkslategray;
-}
-
-body.light-mode header {
-  background-color: darkslategray;
-}
-
-body.light-mode h1 {
-  color: #faf2e4;
-}
-
-body.light-mode .subtitle {
-  color: #dce8e8;
-}
-
-body.light-mode h2 {
-  color: #b85d00;
-}
-
-body.light-mode h3,
-body.light-mode h4 {
-  color: darkslategray;
-}
-
-body.light-mode a {
-  color: #b85d00;
-}
-
-body.light-mode nav,
-body.light-mode .card,
-body.light-mode .dish-card,
-body.light-mode .filter-box,
-body.light-mode .hero-box,
-body.light-mode details {
-  background-color: #ffffff;
-  color: darkslategray;
-  border-color: #b8a990;
-}
-
-body.light-mode .nav-btn,
-body.light-mode .day-btn,
-body.light-mode .btn-outline,
-body.light-mode .fav-btn {
-  background-color: #f4ead8;
-  color: darkslategray;
-  border-color: #a99b84;
-}
-
-body.light-mode .nav-btn.active,
-body.light-mode .day-btn.active {
+.dataTable th {
   background-color: orange;
-  color: #1c2f2f;
-  border-color: #c96f00;
+  color: #1f2e2e;
+  font-weight: bold;
+  text-transform: capitalize;
+  white-space: nowrap;
 }
 
-body.light-mode .meal-heading {
-  background-color: #efe2ca;
+.dataTable tbody tr:nth-child(even) {
+  background-color: rgba(255, 255, 255, 0.04);
 }
 
-body.light-mode .meal-heading strong {
-  color: #a85200;
+.dataTable td[rowspan] {
+  font-weight: bold;
+  vertical-align: top;
+  background-color: rgba(0, 0, 0, 0.18);
+  border-right: 1px solid rgba(250, 242, 228, 0.18);
 }
 
-body.light-mode .meal-heading span,
-body.light-mode .small-note,
-body.light-mode .dish-meta,
-body.light-mode footer,
-body.light-mode .checkbox-label {
-  color: #365050;
+.pollRow {
+  margin-bottom: 12px;
 }
 
-body.light-mode label,
-body.light-mode summary {
-  color: darkslategray;
-}
-
-body.light-mode details[open] summary {
-  color: #b85d00;
-}
-
-body.light-mode .bar-track {
-  background-color: #e6dac4;
-}
-
-body.light-mode tr:nth-child(even) td {
-  background-color: #f7f0e2;
-}
-
-body.light-mode th {
+.barTrack {
+  width: 100%;
+  height: 14px;
   background-color: darkslategray;
-  color: #faf2e4;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 4px 0 6px;
 }
 
-body.light-mode tr.total-row td {
-  background-color: #efe2ca;
-  color: #9e4c00;
+.barFill {
+  height: 100%;
+  background-color: orange;
 }
 
-body.light-mode .stat-tile {
-  background-color: #ffffff;
-  border: 1px solid #b8a990;
-  border-left: 5px solid orange;
+.swipeHint {
+  display: none;
+  font-size: 0.85rem;
+  color: rgba(250, 242, 228, 0.75);
 }
 
-body.light-mode .countdown-banner {
-  background-color: #ffffff;
+hr {
+  border: none;
+  border-top: 1px solid rgba(250, 242, 228, 0.25);
+  margin: 24px 12px 0;
 }
 
-body.light-mode input[type="text"],
-body.light-mode input[type="email"],
-body.light-mode input[type="password"],
-body.light-mode input[type="url"],
-body.light-mode input[type="number"],
-body.light-mode select,
-body.light-mode textarea {
-  background-color: #fffdf9;
+footer {
+  padding: 12px;
+  text-align: center;
+  font-size: 0.85rem;
 }
 
-/* =========================================================
-   RESPONSIVE DESIGN (Mobile Screens)
-   ========================================================= */
-@media (max-width: 720px) {
-  body {
-    margin: 0 4%;
-    font: 1rem/1.55rem sans-serif;
+@media (max-width: 600px) {
+  #NavigationBar button,
+  .navLink {
+    padding: 6px 9px;
+    font-size: 0.8rem;
   }
 
-  h1 {
-    font-size: 1.4rem;
-    letter-spacing: 3px;
+  .swipeHint {
+    display: block;
   }
 
-  h2 {
-    font-size: 1.15rem;
+  .dataTable {
+    font-size: 0.85rem;
   }
 
-  .dish-card {
-    flex: 1 1 100%;
-  }
-
-  .nav-btn {
-    flex: 1 1 45%;
-    text-align: center;
-    font-size: 0.88rem;
-  }
-
-  th, td {
-    padding: 6px;
-    font-size: 0.84rem;
-  }
-}
-
-/* =========================================================
-   PRINT / SAVE WEEKLY MENU AS PDF
-   ========================================================= */
-@media print {
-  body {
-    margin: 0;
-    background-color: white !important;
-    color: black !important;
-    font: 11pt/1.4 sans-serif;
-  }
-
-  header, nav, main, footer {
-    display: none !important;
-  }
-
-  #print-menu-section {
-    display: block !important;
-  }
-
-  #print-menu-section h1,
-  #print-menu-section h2 {
-    color: black !important;
-    text-align: left;
-    letter-spacing: 1px;
-  }
-
-  #print-menu-section table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 14px;
-    font-size: 9.5pt;
-  }
-
-  #print-menu-section th,
-  #print-menu-section td {
-    border: 1px solid #444 !important;
-    background-color: white !important;
-    color: black !important;
-    padding: 5px;
-  }
-
-  #print-menu-section th {
-    background-color: #eee !important;
+  .dataTable th,
+  .dataTable td {
+    padding: 8px 10px;
   }
 }
